@@ -41,7 +41,7 @@ export default function AdminLayout() {
             <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#242629]/15 bg-[#EAE7DF]">
                 <div className="h-16 px-6 flex items-center justify-between border-b border-[#242629]/15">
                     <Link to="/admin/dashboard" className="font-display font-extrabold text-lg tracking-tight">
-                        JOSEPH.DEV <span className="font-mono text-[10px] text-[#657568] ml-1">CMS</span>
+                        JOSEPH <span className="font-mono text-[10px] text-[#657568] ml-1">CMS</span>
                     </Link>
                 </div>
 

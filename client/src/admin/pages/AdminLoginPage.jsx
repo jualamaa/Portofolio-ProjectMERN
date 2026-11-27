@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
                 </div>
 
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-                    JOSEPH.DEV CMS
+                    JOSEPH CMS
                 </h1>
                 <p className="text-sm text-[#242629]/70 mb-8">
                     Sign in with your administrator credentials to manage portfolio records.
@@ -129,7 +129,7 @@ export default function AdminLoginPage() {
             </div>
 
             <div className="max-w-md w-full mx-auto text-center pb-4 font-mono text-[11px] text-[#242629]/50">
-                JOSEPH.DEV // SECURE ADMIN GATEWAY
+                JOSEPH // SECURE ADMIN GATEWAY
             </div>
         </div>
     );

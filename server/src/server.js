@@ -6,7 +6,7 @@ const startServer = async () => {
     await connectDB();
 
     const server = app.listen(env.port, () => {
-        console.log(`[Server] JOSEPH.DEV running in ${env.nodeEnv} mode on port ${env.port}`);
+        console.log(`[Server] JOSEPH running in ${env.nodeEnv} mode on port ${env.port}`);
     });
 
     process.on('unhandledRejection', (err) => {

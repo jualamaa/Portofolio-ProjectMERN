@@ -2,7 +2,7 @@
     "name": "joseph-dev-portfolio",
     "version": "1.0.0",
     "private": true,
-    "description": "Fullstack MERN Personal Developer Portfolio & CMS - JOSEPH.DEV",
+    "description": "Fullstack MERN Personal Developer Portfolio & CMS - JOSEPH",
     "scripts": {
         "install:all": "npm install && npm --prefix server install && npm --prefix client install",
         "dev:server": "npm --prefix server run dev",

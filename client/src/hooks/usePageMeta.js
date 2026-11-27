@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 export function usePageMeta({ title, description }) {
     useEffect(() => {
-        const baseTitle = 'JOSEPH.DEV — Software Engineering & IoT Portfolio';
-        document.title = title ? `${title} | JOSEPH.DEV` : baseTitle;
+        const baseTitle = 'JOSEPH — Software Engineering & IoT Portfolio';
+        document.title = title ? `${title} | JOSEPH` : baseTitle;
 
         if (description) {
             let metaDesc = document.querySelector('meta[name="description"]');

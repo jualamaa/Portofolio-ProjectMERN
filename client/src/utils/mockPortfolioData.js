@@ -1,6 +1,6 @@
 export const TEMP_PROFILE = {
     name: 'Yoseph Ekarunio Andika Septyanto',
-    brandName: 'JOSEPH.DEV',
+    brandName: 'JOSEPH',
     title: 'Fullstack Web Developer & IoT Systems Enthusiast',
     headline: 'Building Ideas Into Practical Digital Experiences.',
     shortIntro:

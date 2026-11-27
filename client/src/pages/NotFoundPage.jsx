@@ -11,7 +11,7 @@ export default function NotFoundPage() {
                 Page Not Found
             </h1>
             <p className="text-sm sm:text-base text-[#A5A39D] max-w-md mx-auto mb-8">
-                The route you requested does not exist on JOSEPH.DEV.
+                The route you requested does not exist on JOSEPH.
             </p>
             <Link
                 to="/"

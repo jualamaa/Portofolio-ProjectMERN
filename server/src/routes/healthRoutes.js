@@ -16,7 +16,7 @@ router.get('/', (req, res) => {
 
     res.status(isHealthy ? 200 : 503).json({
         success: isHealthy,
-        service: 'JOSEPH.DEV API',
+        service: 'JOSEPH API',
         version: 'v1',
         timestamp: new Date().toISOString(),
         database: {

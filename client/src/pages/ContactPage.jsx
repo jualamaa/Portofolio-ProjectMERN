@@ -3,6 +3,7 @@ import { Send, CheckCircle2, AlertCircle, Mail, MapPin, Github, Linkedin } from 
 import { portfolioService } from '../services/portfolioService';
 import { contactService } from '../services/contactService';
 import { usePageMeta } from '../hooks/usePageMeta';
+import ScrollReveal from '../components/ui/ScrollReveal';
 
 export default function ContactPage() {
     usePageMeta({
@@ -68,25 +69,27 @@ export default function ContactPage() {
 
     return (
         <div className="bg-[#F2F0EA] text-[#242629] min-h-screen">
-            <div className="max-w-6xl mx-auto px-6 py-20 sm:py-28">
+            <div className="max-w-6xl mx-auto px-6 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
                 {/* HEADER */}
-                <div className="max-w-3xl border-b border-[#242629]/15 pb-10 mb-14">
-                    <p className="font-mono text-xs uppercase tracking-widest text-[#657568] mb-3">
-                        Direct Communication
-                    </p>
-                    <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-                        Start a Conversation
-                    </h1>
-                    <p className="text-base sm:text-lg text-[#242629]/75 leading-relaxed">
-                        Have a software engineering project, IoT hardware integration, or collaboration in mind?
-                        Send a direct message below and it will be delivered straight to my inbox.
-                    </p>
-                </div>
+                <ScrollReveal>
+                    <div className="border-b border-[#242629]/15 pb-8 mb-10">
+                        <p className="font-mono text-xs uppercase tracking-widest text-[#657568] mb-2.5">
+                            Direct Communication
+                        </p>
+                        <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#17191C] mb-3.5">
+                            Start a Conversation
+                        </h1>
+                        <p className="max-w-2xl text-sm sm:text-base text-[#242629]/80 leading-relaxed">
+                            Have a software engineering project, IoT hardware integration, or collaboration in mind?
+                            Send a direct message below and it will be delivered straight to my inbox.
+                        </p>
+                    </div>
+                </ScrollReveal>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
                     {/* CONTACT INFO COLUMN */}
-                    <div className="lg:col-span-4 space-y-8">
-                        <div className="border border-[#242629]/15 bg-white/50 p-6 space-y-6">
+                    <ScrollReveal delay={80} className="lg:col-span-4 space-y-8">
+                        <div className="border border-[#242629]/15 bg-white/50 p-6 space-y-6 transition-colors duration-300 hover:border-[#657568]">
                             <div>
                                 <p className="font-mono text-[11px] uppercase tracking-widest text-[#657568] mb-1">
                                     Availability
@@ -125,7 +128,7 @@ export default function ContactPage() {
                                         href={profile.socialLinks.github}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-1.5 border border-[#242629]/20 px-3 py-2 text-xs font-mono uppercase hover:bg-[#17191C] hover:text-[#F2F0EA] transition-colors"
+                                        className="btn-tactile inline-flex items-center gap-1.5 border border-[#242629]/20 px-3 py-2 text-xs font-mono uppercase hover:bg-[#17191C] hover:text-[#F2F0EA] transition-colors"
                                     >
                                         <Github className="w-3.5 h-3.5" />
                                         <span>GitHub</span>
@@ -136,7 +139,7 @@ export default function ContactPage() {
                                         href={profile.socialLinks.linkedin}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-1.5 border border-[#242629]/20 px-3 py-2 text-xs font-mono uppercase hover:bg-[#17191C] hover:text-[#F2F0EA] transition-colors"
+                                        className="btn-tactile inline-flex items-center gap-1.5 border border-[#242629]/20 px-3 py-2 text-xs font-mono uppercase hover:bg-[#17191C] hover:text-[#F2F0EA] transition-colors"
                                     >
                                         <Linkedin className="w-3.5 h-3.5" />
                                         <span>LinkedIn</span>
@@ -144,11 +147,11 @@ export default function ContactPage() {
                                 )}
                             </div>
                         </div>
-                    </div>
+                    </ScrollReveal>
 
                     {/* FORM COLUMN */}
-                    <div className="lg:col-span-8">
-                        <div className="border border-[#242629]/20 bg-white/60 p-6 sm:p-10">
+                    <ScrollReveal delay={160} className="lg:col-span-8">
+                        <div className="border border-[#242629]/20 bg-white/60 p-6 sm:p-10 transition-colors duration-300 hover:border-[#657568]">
                             {status.text && (
                                 <div
                                     className={`mb-6 p-4 border flex items-start gap-3 text-sm ${status.type === 'success'
@@ -195,7 +198,7 @@ export default function ContactPage() {
                                             placeholder="John Doe"
                                             value={form.name}
                                             onChange={(e) => setForm({ ...form, name: e.target.value })}
-                                            className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568]"
+                                            className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568] transition-colors"
                                         />
                                     </div>
 
@@ -213,7 +216,7 @@ export default function ContactPage() {
                                             placeholder="john@example.com"
                                             value={form.email}
                                             onChange={(e) => setForm({ ...form, email: e.target.value })}
-                                            className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568]"
+                                            className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568] transition-colors"
                                         />
                                     </div>
                                 </div>
@@ -232,7 +235,7 @@ export default function ContactPage() {
                                         placeholder="Web Application Inquiry / Collaboration"
                                         value={form.subject}
                                         onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                                        className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568]"
+                                        className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568] transition-colors"
                                     />
                                 </div>
 
@@ -250,21 +253,21 @@ export default function ContactPage() {
                                         placeholder="Describe your project requirements, timeline, or question..."
                                         value={form.message}
                                         onChange={(e) => setForm({ ...form, message: e.target.value })}
-                                        className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568]"
+                                        className="w-full bg-white border border-[#242629]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#657568] transition-colors"
                                     />
                                 </div>
 
                                 <button
                                     type="submit"
                                     disabled={submitting}
-                                    className="inline-flex items-center gap-2.5 bg-[#17191C] text-[#F2F0EA] px-8 py-3.5 text-xs font-mono font-semibold uppercase tracking-widest hover:bg-[#657568] transition-colors disabled:opacity-50"
+                                    className="btn-tactile inline-flex items-center gap-2.5 bg-[#17191C] text-[#F2F0EA] px-8 py-3.5 text-xs font-mono font-semibold uppercase tracking-widest hover:bg-[#657568] transition-colors disabled:opacity-50"
                                 >
                                     <Send className="w-3.5 h-3.5" />
                                     <span>{submitting ? 'Dispatching Message...' : 'Send Message'}</span>
                                 </button>
                             </form>
                         </div>
-                    </div>
+                    </ScrollReveal>
                 </div>
             </div>
         </div>

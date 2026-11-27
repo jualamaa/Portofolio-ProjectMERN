@@ -61,12 +61,12 @@ export default function HomePage() {
     return (
         <div>
             {/* HERO SECTION */}
-            <section className="editorial-container py-16 sm:py-24 lg:py-28 border-b border-[#D9D4C9]/15">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-                    <div className="lg:col-span-8 space-y-8">
+            <section className="editorial-container pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-[#D9D4C9]/15">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+                    <div className="lg:col-span-8 space-y-6 sm:space-y-8">
                         <div
                             style={{ animationDelay: '60ms' }}
-                            className="animate-hero flex flex-wrap items-center gap-4 text-xs font-mono text-[#A5A39D]"
+                            className="animate-hero flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-mono text-[#A5A39D]"
                         >
                             {profile.availability && (
                                 <span className="inline-flex items-center gap-2 border border-[#657568]/60 bg-[#657568]/15 text-[#F2F0EA] px-3 py-1">
@@ -157,7 +157,7 @@ export default function HomePage() {
                             </div>
                             <div className="pt-4 mt-4 border-t border-[#D9D4C9]/15 flex items-center justify-between text-xs font-mono text-[#A5A39D]">
                                 <span>PORTRAIT // {new Date().getFullYear()}</span>
-                                <span>{profile.brandName || 'JOSEPH.DEV'}</span>
+                                <span>JOSEPH</span>
                             </div>
                         </div>
                     </div>

@@ -30,7 +30,7 @@ const achievementSchema = new mongoose.Schema(
 
 const profileSchema = new mongoose.Schema(
     {
-        brandName: { type: String, default: 'JOSEPH.DEV', trim: true },
+        brandName: { type: String, default: 'JOSEPH', trim: true },
         name: { type: String, required: true, trim: true },
         title: { type: String, required: true, trim: true },
         headline: { type: String, required: true, trim: true },

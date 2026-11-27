@@ -12,7 +12,7 @@ export default function AdminProfilePage() {
     const [feedback, setFeedback] = useState({ type: null, text: '' });
 
     const [form, setForm] = useState({
-        brandName: 'JOSEPH.DEV',
+        brandName: 'JOSEPH',
         name: '',
         title: '',
         headline: '',
@@ -36,7 +36,7 @@ export default function AdminProfilePage() {
             .getProfile()
             .then((data) => {
                 setForm({
-                    brandName: data.brandName || 'JOSEPH.DEV',
+                    brandName: data.brandName || 'JOSEPH',
                     name: data.name || '',
                     title: data.title || '',
                     headline: data.headline || '',

@@ -45,7 +45,7 @@ export async function sendContactNotificationEmail({ name, email, subject, messa
     <div style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #F2F0EA; padding: 32px 16px; color: #242629;">
       <div style="max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #D6D3CB; padding: 32px;">
         <p style="font-family: monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #657568; margin: 0 0 8px 0;">
-          JOSEPH.DEV // NEW INQUIRY
+          JOSEPH // NEW INQUIRY
         </p>
         <h2 style="font-size: 20px; margin: 0 0 24px 0; border-bottom: 1px solid #E5E2DA; padding-bottom: 16px;">
           ${safeSubject}
@@ -74,7 +74,7 @@ export async function sendContactNotificationEmail({ name, email, subject, messa
   `;
 
     await mailer.sendMail({
-        from: `"JOSEPH.DEV Portfolio" <${env.smtp.user}>`,
+        from: `"JOSEPH Portfolio" <${env.smtp.user}>`,
         to: recipient,
         replyTo: `"${name.replace(/"/g, '')}" <${email}>`,
         subject: `[Portfolio Contact] ${subject}`,
