@@ -88,8 +88,8 @@ export default function Navbar() {
                     <Link
                         to="/contact"
                         className={`btn-tactile group inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-xs uppercase tracking-widest transition-colors duration-200 ${isDark
-                                ? 'border-[#D9D4C9]/25 bg-transparent text-[#F2F0EA] hover:border-[#657568] hover:bg-[#657568] hover:text-[#F2F0EA]'
-                                : 'border-[#17191C] bg-[#17191C] text-[#F2F0EA] hover:border-[#657568] hover:bg-[#657568] hover:text-[#F2F0EA]'
+                            ? 'border-[#D9D4C9]/25 bg-transparent text-[#F2F0EA] hover:border-[#657568] hover:bg-[#657568] hover:text-[#F2F0EA]'
+                            : 'border-[#17191C] bg-[#17191C] text-[#F2F0EA] hover:border-[#657568] hover:bg-[#657568] hover:text-[#F2F0EA]'
                             }`}
                     >
                         <span>Start a Talk</span>
@@ -104,12 +104,12 @@ export default function Navbar() {
                     aria-expanded={isOpen}
                     aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                     className={`btn-tactile md:hidden w-10 h-10 border flex items-center justify-center transition-colors duration-200 ${isDark
-                            ? isOpen
-                                ? 'border-[#657568] bg-[#657568]/15 text-[#F2F0EA]'
-                                : 'border-[#D9D4C9]/25 text-[#F2F0EA] hover:border-[#657568]'
-                            : isOpen
-                                ? 'border-[#657568] bg-[#657568]/15 text-[#17191C]'
-                                : 'border-[#242629]/30 text-[#17191C] hover:border-[#657568]'
+                        ? isOpen
+                            ? 'border-[#657568] bg-[#657568]/15 text-[#F2F0EA]'
+                            : 'border-[#D9D4C9]/25 text-[#F2F0EA] hover:border-[#657568]'
+                        : isOpen
+                            ? 'border-[#657568] bg-[#657568]/15 text-[#17191C]'
+                            : 'border-[#242629]/30 text-[#17191C] hover:border-[#657568]'
                         }`}
                 >
                     <span className="relative w-4 h-4 flex items-center justify-center">
@@ -133,8 +133,8 @@ export default function Navbar() {
                 <div className="overflow-hidden">
                     <div
                         className={`editorial-container pt-3 pb-7 border-t ${isDark
-                                ? 'border-[#D9D4C9]/15 bg-[#17191C]'
-                                : 'border-[#242629]/15 bg-[#F2F0EA]'
+                            ? 'border-[#D9D4C9]/15 bg-[#17191C]'
+                            : 'border-[#242629]/15 bg-[#F2F0EA]'
                             }`}
                     >
                         <nav
@@ -167,8 +167,8 @@ export default function Navbar() {
                                             <div className="flex items-center gap-3.5">
                                                 <span
                                                     className={`w-0.5 h-4 transition-colors ${isActive
-                                                            ? 'bg-[#657568]'
-                                                            : 'bg-transparent group-hover:bg-[#657568]/50'
+                                                        ? 'bg-[#657568]'
+                                                        : 'bg-transparent group-hover:bg-[#657568]/50'
                                                         }`}
                                                 />
                                                 <span className="font-mono text-[11px] text-[#657568]">
@@ -184,10 +184,10 @@ export default function Navbar() {
 
                                             <ArrowUpRight
                                                 className={`w-3.5 h-3.5 transition-transform duration-300 ${isActive
-                                                        ? 'text-[#657568]'
-                                                        : isDark
-                                                            ? 'text-[#A5A39D]/40 group-hover:text-[#F2F0EA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
-                                                            : 'text-[#242629]/45 group-hover:text-[#17191C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                                                    ? 'text-[#657568]'
+                                                    : isDark
+                                                        ? 'text-[#A5A39D]/40 group-hover:text-[#F2F0EA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                                                        : 'text-[#242629]/45 group-hover:text-[#17191C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
                                                     }`}
                                             />
                                         </>
@@ -204,8 +204,8 @@ export default function Navbar() {
                             <Link
                                 to="/contact"
                                 className={`btn-tactile w-full inline-flex items-center justify-center gap-2 py-3 font-mono text-xs font-semibold uppercase tracking-widest transition-colors ${isDark
-                                        ? 'bg-[#F2F0EA] text-[#17191C] hover:bg-[#657568] hover:text-[#F2F0EA]'
-                                        : 'bg-[#17191C] text-[#F2F0EA] hover:bg-[#657568] hover:text-[#F2F0EA]'
+                                    ? 'bg-[#F2F0EA] text-[#17191C] hover:bg-[#657568] hover:text-[#F2F0EA]'
+                                    : 'bg-[#17191C] text-[#F2F0EA] hover:bg-[#657568] hover:text-[#F2F0EA]'
                                     }`}
                             >
                                 <span>Start a Talk</span>
@@ -218,7 +218,7 @@ export default function Navbar() {
                             >
                                 <span className="inline-flex items-center gap-2">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#657568] animate-pulse" />
-                                    SYSTEM ONLINE
+                                    Portofolio
                                 </span>
                                 <Link
                                     to="/playground"
