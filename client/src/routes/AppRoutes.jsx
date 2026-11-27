@@ -20,6 +20,7 @@ import AdminCertificateFormPage from '../admin/pages/AdminCertificateFormPage';
 import AdminCategoriesPage from '../admin/pages/AdminCategoriesPage';
 import AdminSkillsPage from '../admin/pages/AdminSkillsPage';
 import AdminMessagesPage from '../admin/pages/AdminMessagesPage';
+import PlaygroundPage from '../pages/PlaygroundPage';
 
 export default function AppRoutes() {
     return (
@@ -28,11 +29,11 @@ export default function AppRoutes() {
             <Route element={<PublicLayout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
-                <Route path="/certificates" element={<CertificatesPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="/certificates" element={<CertificatesPage />} />
                 <Route path="/contact" element={<ContactPage />} />
-                <Route path="*" element={<NotFoundPage />} />
+                <Route path="/playground" element={<PlaygroundPage />} />
             </Route>
 
             {/* Admin Authentication */}

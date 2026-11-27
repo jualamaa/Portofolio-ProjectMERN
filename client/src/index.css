@@ -19,6 +19,49 @@
     }
 }
 
+@layer components {
+
+    /* Tactile Mechanical Press untuk tombol utama & filter */
+    .btn-tactile {
+        @apply transition-all duration-150 ease-out active:scale-[0.97];
+    }
+
+    /* Kinetic Thumbnail Zoom di dalam InteractiveCard */
+    .card-thumbnail {
+        @apply transition-transform duration-500 ease-out group-hover:scale-[1.03];
+    }
+
+    /* Diagonal Arrow Glide (↗) saat card disentuh kursor */
+    .card-arrow {
+        @apply transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5;
+    }
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-hero {
+    opacity: 0;
+    animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-hero {
+        opacity: 1;
+        animation: none;
+        transform: none;
+    }
+}
+
 /* Subtle editorial grid helper */
 .editorial-container {
     @apply mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-14;

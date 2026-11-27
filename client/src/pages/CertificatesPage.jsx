@@ -1,102 +1,126 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Search, ExternalLink, Award, Calendar, Hash } from 'lucide-react';
-import SectionHeader from '../components/common/SectionHeader';
+import { useState, useEffect, useMemo } from 'react';
+import { Search, Maximize2, ExternalLink } from 'lucide-react';
+import InteractiveCard from '../components/ui/InteractiveCard';
 import ModalLightbox from '../components/ui/ModalLightbox';
-import { LoadingSkeleton, EmptyState, ErrorState } from '../components/common/StateFeedback';
+import { LoadingSkeleton, EmptyState } from '../components/common/StateFeedback';
 import { portfolioService } from '../services/portfolioService';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function CertificatesPage() {
     usePageMeta({
-        title: 'Certificates',
-        description: 'Verified certifications in web development, networking, and embedded IoT systems.',
+        title: 'Certificates & Technical Accreditations',
+        description: 'Formal coursework completions, infrastructure training, and software development credentials.',
     });
+
     const [certificates, setCertificates] = useState([]);
-    const [categories, setCategories] = useState([]);
-    const [years, setYears] = useState([]);
-    const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
-
-    const [searchQuery, setSearchQuery] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('all');
-    const [selectedYear, setSelectedYear] = useState('all');
-    const [currentPage, setCurrentPage] = useState(1);
-
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [activeCert, setActiveCert] = useState(null);
+    const [error, setError] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('ALL');
+    const [selectedYear, setSelectedYear] = useState('ALL');
+    const [selectedCert, setSelectedCert] = useState(null);
 
     useEffect(() => {
-        portfolioService
-            .getCategories('certificate')
-            .then((cats) => setCategories(cats || []))
-            .catch(() => { });
+        let isMounted = true;
+
+        const fetchCertificates = async () => {
+            setLoading(true);
+            setError(false);
+            try {
+                const res = await portfolioService.getCertificates();
+                const list = Array.isArray(res) ? res : res?.certificates || res?.data || [];
+                if (isMounted) setCertificates(list);
+            } catch {
+                if (isMounted) setError(true);
+            } finally {
+                if (isMounted) setLoading(false);
+            }
+        };
+
+        fetchCertificates();
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
-    const fetchCertificates = useCallback(async () => {
-        setLoading(true);
-        setError(null);
-        try {
-            const res = await portfolioService.getCertificates({
-                search: searchQuery,
-                category: selectedCategory,
-                year: selectedYear,
-                page: currentPage,
-                limit: 6,
-            });
-            setCertificates(res.data || []);
-            setYears(res.availableYears || []);
-            setPagination(res.pagination || { page: 1, pages: 1, total: 0 });
-        } catch (err) {
-            setError(err.response?.data?.message || 'Failed to load certificates.');
-        } finally {
-            setLoading(false);
-        }
-    }, [searchQuery, selectedCategory, selectedYear, currentPage]);
+    const categories = useMemo(() => {
+        const names = certificates
+            .map((c) => (typeof c.category === 'object' ? c.category?.name : c.category))
+            .filter(Boolean);
+        return ['ALL', ...Array.from(new Set(names))];
+    }, [certificates]);
 
-    useEffect(() => {
-        fetchCertificates();
-    }, [fetchCertificates]);
+    const years = useMemo(() => {
+        const yearList = certificates
+            .map((c) => c.year || (c.issueDate ? new Date(c.issueDate).getFullYear() : null))
+            .filter(Boolean)
+            .map(String);
+        return ['ALL', ...Array.from(new Set(yearList)).sort((a, b) => Number(b) - Number(a))];
+    }, [certificates]);
+
+    const filteredCertificates = useMemo(() => {
+        return certificates.filter((cert) => {
+            const catName =
+                typeof cert.category === 'object' ? cert.category?.name : cert.category;
+            const certYear = String(
+                cert.year || (cert.issueDate ? new Date(cert.issueDate).getFullYear() : '')
+            );
+
+            const matchesCategory = selectedCategory === 'ALL' || catName === selectedCategory;
+            const matchesYear = selectedYear === 'ALL' || certYear === selectedYear;
+
+            const query = searchQuery.trim().toLowerCase();
+            if (!query) return matchesCategory && matchesYear;
+
+            const inTitle = cert.title?.toLowerCase().includes(query);
+            const inIssuer = cert.issuer?.toLowerCase().includes(query);
+
+            return matchesCategory && matchesYear && (inTitle || inIssuer);
+        });
+    }, [certificates, selectedCategory, selectedYear, searchQuery]);
+
+    const getCertImage = (cert) =>
+        cert?.image?.url || cert?.certificateImage?.url || cert?.coverImage?.url || '';
 
     return (
-        <div className="editorial-container py-16 sm:py-24">
-            <SectionHeader
-                index="CREDENTIALS /"
-                eyebrow="Verified Learning"
-                title="Certificates & Technical Accreditations"
-                description="Formal coursework completions, infrastructure training, and software development credentials."
-                theme="light"
-            />
+        <section className="editorial-container py-12 sm:py-20">
+            {/* HEADER */}
+            <header className="border-b border-[#242629]/15 pb-8 mb-10">
+                <p className="font-mono text-xs uppercase tracking-widest text-[#657568] mb-3">
+                    Credentials / Verified Learning
+                </p>
+                <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] max-w-3xl">
+                    Certificates &amp; Technical Accreditations
+                </h1>
+                <p className="mt-4 text-sm sm:text-base text-[#242629]/80 max-w-2xl leading-relaxed">
+                    Formal coursework completions, infrastructure training, and software development
+                    credentials.
+                </p>
+            </header>
 
-            {/* FILTER & SEARCH BAR */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-12">
-                <div className="md:col-span-6 relative">
-                    <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#242629]/50" />
+            {/* SEARCH & DROPDOWN FILTERS */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-10">
+                <div className="relative md:col-span-6">
+                    <Search className="w-4 h-4 text-[#242629]/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                         type="text"
                         value={searchQuery}
-                        onChange={(e) => {
-                            setSearchQuery(e.target.value);
-                            setCurrentPage(1);
-                        }}
+                        onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search certificate title or issuer..."
-                        className="w-full bg-white/60 border border-[#242629]/20 pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-[#657568]"
+                        className="w-full pl-10 pr-4 py-2.5 bg-white/60 border border-[#242629]/20 text-xs font-mono text-[#17191C] placeholder:text-[#242629]/45 focus:outline-none focus:border-[#657568]"
                     />
                 </div>
 
                 <div className="md:col-span-3">
                     <select
                         value={selectedCategory}
-                        onChange={(e) => {
-                            setSelectedCategory(e.target.value);
-                            setCurrentPage(1);
-                        }}
+                        onChange={(e) => setSelectedCategory(e.target.value)}
                         aria-label="Filter by category"
-                        className="w-full bg-white/60 border border-[#242629]/20 px-4 py-3 text-sm focus:outline-none focus:border-[#657568]"
+                        className="w-full px-3.5 py-2.5 bg-white/60 border border-[#242629]/20 text-xs font-mono text-[#17191C] focus:outline-none focus:border-[#657568]"
                     >
-                        <option value="all">All Categories</option>
                         {categories.map((cat) => (
-                            <option key={cat._id} value={cat.slug}>
-                                {cat.name}
+                            <option key={cat} value={cat}>
+                                {cat === 'ALL' ? 'All Categories' : cat}
                             </option>
                         ))}
                     </select>
@@ -105,162 +129,131 @@ export default function CertificatesPage() {
                 <div className="md:col-span-3">
                     <select
                         value={selectedYear}
-                        onChange={(e) => {
-                            setSelectedYear(e.target.value);
-                            setCurrentPage(1);
-                        }}
+                        onChange={(e) => setSelectedYear(e.target.value)}
                         aria-label="Filter by year"
-                        className="w-full bg-white/60 border border-[#242629]/20 px-4 py-3 text-sm focus:outline-none focus:border-[#657568]"
+                        className="w-full px-3.5 py-2.5 bg-white/60 border border-[#242629]/20 text-xs font-mono text-[#17191C] focus:outline-none focus:border-[#657568]"
                     >
-                        <option value="all">All Years</option>
                         {years.map((yr) => (
                             <option key={yr} value={yr}>
-                                {yr}
+                                {yr === 'ALL' ? 'All Years' : yr}
                             </option>
                         ))}
                     </select>
                 </div>
             </div>
 
-            {/* STATES & GALLERY */}
+            {/* CONTENT STATES */}
             {loading ? (
                 <LoadingSkeleton count={3} theme="light" />
             ) : error ? (
-                <ErrorState message={error} onRetry={fetchCertificates} theme="light" />
-            ) : certificates.length === 0 ? (
                 <EmptyState
-                    title="No matching certificates"
-                    description="Try adjusting your search keywords, category, or year filter."
+                    title="Unable to load certificates"
+                    description="The server did not respond in time. Please refresh the page to retry."
+                    theme="light"
+                />
+            ) : filteredCertificates.length === 0 ? (
+                <EmptyState
+                    title="No matching certificates found"
+                    description="Try clearing your search query or selecting another category or year."
                     theme="light"
                 />
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {certificates.map((cert) => (
-                        <article
-                            key={cert._id}
-                            onClick={() => setActiveCert(cert)}
-                            className="group cursor-pointer border border-[#242629]/20 bg-white/40 hover:border-[#657568] transition-colors flex flex-col justify-between"
-                        >
-                            <div>
-                                <div className="aspect-[16/11] overflow-hidden bg-[#D9D4C9]/40 border-b border-[#242629]/15">
-                                    <img
-                                        src={cert.image?.url}
-                                        alt={cert.title}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                                    />
-                                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    {filteredCertificates.map((cert, index) => {
+                        const categoryLabel =
+                            typeof cert.category === 'object'
+                                ? cert.category?.name
+                                : cert.category;
+                        const certYear =
+                            cert.year ||
+                            (cert.issueDate ? new Date(cert.issueDate).getFullYear() : '');
 
-                                <div className="p-6">
-                                    <div className="flex items-center justify-between text-xs font-mono text-[#657568] mb-2">
-                                        <span>{cert.category?.name}</span>
-                                        <span>
-                                            {new Date(cert.issuedAt).toLocaleDateString('en-US', {
-                                                month: 'short',
-                                                year: 'numeric',
-                                            })}
+                        return (
+                            <InteractiveCard
+                                key={cert._id}
+                                index={index}
+                                onClick={() => setSelectedCert(cert)}
+                                className="cursor-pointer"
+                            >
+                                <div className="flex flex-col h-full">
+                                    <div className="relative aspect-[4/3] overflow-hidden border-b border-[#242629]/15 bg-white">
+                                        <img
+                                            src={getCertImage(cert)}
+                                            alt={cert.title}
+                                            loading="lazy"
+                                            className="w-full h-full object-cover card-thumbnail"
+                                        />
+                                        <span className="absolute bottom-3 right-3 bg-[#17191C]/85 text-[#F2F0EA] p-2">
+                                            <Maximize2 className="w-3.5 h-3.5 card-arrow" />
                                         </span>
                                     </div>
 
-                                    <h3 className="font-display text-lg font-bold tracking-tight group-hover:text-[#657568] transition-colors">
-                                        {cert.title}
-                                    </h3>
-                                    <p className="text-sm text-[#242629]/75 mt-1">{cert.issuer}</p>
+                                    <div className="p-6 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <div className="flex items-center justify-between gap-2 text-xs font-mono uppercase tracking-wider text-[#657568] mb-2">
+                                                <span className="truncate">{cert.issuer}</span>
+                                                {certYear && <span>{certYear}</span>}
+                                            </div>
+
+                                            <h2 className="font-display text-lg font-bold leading-snug group-hover:text-[#657568] transition-colors">
+                                                {cert.title}
+                                            </h2>
+                                        </div>
+
+                                        {categoryLabel && (
+                                            <div className="mt-5 pt-3.5 border-t border-[#242629]/10 flex items-center justify-between text-[11px] font-mono text-[#242629]/70">
+                                                <span>{categoryLabel}</span>
+                                                <span className="uppercase tracking-wider text-[#657568]">
+                                                    Inspect
+                                                </span>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div className="px-6 py-3.5 border-t border-[#242629]/10 flex items-center justify-between text-xs font-mono text-[#242629]/65">
-                                <span>{cert.credentialId ? `ID: ${cert.credentialId}` : 'Verified Credential'}</span>
-                                <span className="underline">Inspect</span>
-                            </div>
-                        </article>
-                    ))}
-                </div>
-            )}
-
-            {/* PAGINATION */}
-            {pagination.pages > 1 && (
-                <div className="mt-12 flex items-center justify-center gap-2">
-                    {Array.from({ length: pagination.pages }).map((_, idx) => {
-                        const pageNum = idx + 1;
-                        return (
-                            <button
-                                key={pageNum}
-                                type="button"
-                                onClick={() => setCurrentPage(pageNum)}
-                                className={`w-10 h-10 font-mono text-xs border transition-colors ${currentPage === pageNum
-                                    ? 'bg-[#17191C] text-[#F2F0EA] border-[#17191C]'
-                                    : 'border-[#242629]/20 hover:border-[#657568]'
-                                    }`}
-                            >
-                                {pageNum}
-                            </button>
+                            </InteractiveCard>
                         );
                     })}
                 </div>
             )}
 
-            {/* CERTIFICATE DETAIL MODAL */}
+            {/* CERTIFICATE PREVIEW LIGHTBOX */}
             <ModalLightbox
-                isOpen={Boolean(activeCert)}
-                onClose={() => setActiveCert(null)}
-                title={activeCert?.title}
-                subtitle={`${activeCert?.issuer} — ${activeCert?.category?.name}`}
+                isOpen={Boolean(selectedCert)}
+                onClose={() => setSelectedCert(null)}
+                title={selectedCert?.title || 'Certificate Preview'}
+                subtitle={selectedCert?.issuer || 'Verified Credential'}
             >
-                {activeCert && (
-                    <div className="space-y-6">
-                        <div className="border border-[#242629]/20 bg-white">
-                            <img
-                                src={activeCert.image?.url}
-                                alt={activeCert.title}
-                                className="w-full max-h-[55vh] object-contain mx-auto"
-                            />
-                        </div>
+                {selectedCert && (
+                    <div className="space-y-4">
+                        <img
+                            src={getCertImage(selectedCert)}
+                            alt={selectedCert.title}
+                            className="w-full max-h-[62vh] object-contain mx-auto border border-[#242629]/15 bg-white"
+                        />
 
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-[#242629]/15 py-4 text-xs font-mono">
-                            <div className="flex items-center gap-2">
-                                <Award className="w-4 h-4 text-[#657568]" />
-                                <span>Issuer: {activeCert.issuer}</span>
+                        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#242629]/15 text-xs font-mono">
+                            <div className="space-y-1 text-[#242629]/80">
+                                {selectedCert.credentialId && (
+                                    <p>CREDENTIAL ID: {selectedCert.credentialId}</p>
+                                )}
+                                {selectedCert.year && <p>ISSUED: {selectedCert.year}</p>}
                             </div>
-                            <div className="flex items-center gap-2">
-                                <Calendar className="w-4 h-4 text-[#657568]" />
-                                <span>
-                                    Issued:{' '}
-                                    {new Date(activeCert.issuedAt).toLocaleDateString('en-US', {
-                                        day: 'numeric',
-                                        month: 'long',
-                                        year: 'numeric',
-                                    })}
-                                </span>
-                            </div>
-                            {activeCert.credentialId && (
-                                <div className="flex items-center gap-2">
-                                    <Hash className="w-4 h-4 text-[#657568]" />
-                                    <span>ID: {activeCert.credentialId}</span>
-                                </div>
-                            )}
-                        </div>
 
-                        {activeCert.description && (
-                            <p className="text-sm text-[#242629]/80 leading-relaxed">{activeCert.description}</p>
-                        )}
-
-                        {activeCert.credentialUrl && (
-                            <div className="pt-2">
+                            {selectedCert.credentialUrl && (
                                 <a
-                                    href={activeCert.credentialUrl}
+                                    href={selectedCert.credentialUrl}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex items-center gap-2 bg-[#17191C] text-[#F2F0EA] px-5 py-3 text-xs font-mono uppercase tracking-wider hover:bg-[#657568] transition-colors"
+                                    className="btn-tactile inline-flex items-center gap-2 bg-[#17191C] text-[#F2F0EA] px-4 py-2.5 uppercase tracking-wider hover:bg-[#657568] transition-colors"
                                 >
-                                    <span>Verify External Credential</span>
                                     <ExternalLink className="w-3.5 h-3.5" />
+                                    <span>Verify Credential</span>
                                 </a>
-                            </div>
-                        )}
+                            )}
+                        </div>
                     </div>
                 )}
             </ModalLightbox>
-        </div>
+        </section>
     );
 }

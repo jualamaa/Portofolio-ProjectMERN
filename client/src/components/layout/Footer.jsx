@@ -22,8 +22,8 @@ export default function Footer({ theme = 'dark' }) {
     return (
         <footer
             className={`border-t transition-colors ${isDark
-                    ? 'bg-[#17191C] text-[#F2F0EA] border-white/10'
-                    : 'bg-[#F2F0EA] text-[#242629] border-[#242629]/15'
+                ? 'bg-[#17191C] text-[#F2F0EA] border-white/10'
+                : 'bg-[#F2F0EA] text-[#242629] border-[#242629]/15'
                 }`}
         >
             <div className="max-w-6xl mx-auto px-6 py-16">
@@ -60,6 +60,9 @@ export default function Footer({ theme = 'dark' }) {
                             </Link>
                             <Link to="/contact" className="hover:opacity-100 hover:text-[#657568] transition-colors w-fit">
                                 Contact
+                            </Link>
+                            <Link to="/playground" className="hover:text-[#657568] transition-colors">
+                                Playground
                             </Link>
                         </nav>
                     </div>
